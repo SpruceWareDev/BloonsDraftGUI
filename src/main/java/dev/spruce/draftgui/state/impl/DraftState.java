@@ -32,8 +32,9 @@ public class DraftState extends State {
     private static final long BASE_ROLL_TIME = 2;
     private long rollTime = BASE_ROLL_TIME;
     private int rollCounter = 0;
+    private boolean customDraft = false;
 
-    private final List<String> avaliableMaps;
+    private List<String> avaliableMaps;
 
     public DraftState(boolean[] mapDifficulties, List<String> playerNames, boolean fairDraft) {
         avaliableMaps = new ArrayList<>();
@@ -51,19 +52,11 @@ public class DraftState extends State {
         this.draft = new Draft(DateUtils.getDate(), selectedMap, players, !fairDraft);
     }
 
-    public DraftState(boolean[] mapDifficulties, List<PlayerLoadout> playerLoadouts) {
-        avaliableMaps = new ArrayList<>();
-        if (mapDifficulties[0]) avaliableMaps.addAll(Maps.BEGINNER_MAPS);
-        if (mapDifficulties[1]) avaliableMaps.addAll(Maps.INTERMEDIATE_MAPS);
-        if (mapDifficulties[2]) avaliableMaps.addAll(Maps.ADVANCED_MAPS);
-        if (mapDifficulties[3]) avaliableMaps.addAll(Maps.EXPERT_MAPS);
-
-        //Pick a random map
-        String selectedMap = getRandomMap();
-
+    public DraftState(String selectedMap, List<PlayerLoadout> playerLoadouts) {
         List<Player> players = playerLoadouts.stream()
                 .map(PlayerLoadout::getPlayer)
                 .toList();
+        this.customDraft = true;
         this.draft = new Draft(DateUtils.getDate(), selectedMap, players, playerLoadouts);
     }
 
@@ -91,13 +84,19 @@ public class DraftState extends State {
         }));
 
         this.uiManager.addComponent(new Button("Re-roll Towers", 6, 480, 250, 40, () -> {
-            rollTime = BASE_ROLL_TIME;
-            rollCounter = 30;
-            rollTimer = new Timer(rollTime);
-            this.rollingTowers = true;
+            if (!this.customDraft) {
+                rollTime = BASE_ROLL_TIME;
+                rollCounter = 30;
+                rollTimer = new Timer(rollTime);
+                this.rollingTowers = true;
+            }
         }));
 
-        this.uiManager.addComponent(new Button("Reroll Map", 6, 530, 250, 40, () -> this.draft.setMap(getRandomMap())));
+        this.uiManager.addComponent(new Button("Re-roll Map", 6, 530, 250, 40, () -> {
+            if (!this.customDraft) {
+                this.draft.setMap(getRandomMap());
+            }
+        }));
     }
 
     private void updatePlayerRounds() {
@@ -148,7 +147,6 @@ public class DraftState extends State {
 
     @Override
     public void dispose() {
-
     }
 
     private String getRandomMap() {

@@ -5,6 +5,7 @@ import com.raylib.Raylib;
 import dev.spruce.draftgui.Application;
 import dev.spruce.draftgui.game.draft.Player;
 import dev.spruce.draftgui.game.draft.PlayerLoadout;
+import dev.spruce.draftgui.game.maps.Maps;
 import dev.spruce.draftgui.game.tower.Tower;
 import dev.spruce.draftgui.game.tower.Towers;
 import dev.spruce.draftgui.state.State;
@@ -14,11 +15,13 @@ import dev.spruce.draftgui.utils.RenderUtils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Random;
 
 public class TowerSelectState extends State {
 
     private UIManager uiManager;
-    private final boolean[] mapDifficulties;
+    private final String selectedMap;
 
     private final List<PlayerLoadout> playerLoadouts;
     private PlayerLoadout currentPlayerLoadout;
@@ -31,7 +34,13 @@ public class TowerSelectState extends State {
 
     public TowerSelectState(List<Player> players, boolean[] mapDifficulties) {
         this.playerLoadouts = players.stream().map(PlayerLoadout::new).toList();
-        this.mapDifficulties = mapDifficulties;
+        Random random = new Random();
+        List<String> maps = new ArrayList<>();
+        if (mapDifficulties[0]) maps.addAll(Maps.BEGINNER_MAPS);
+        if (mapDifficulties[1]) maps.addAll(Maps.INTERMEDIATE_MAPS);
+        if (mapDifficulties[2]) maps.addAll(Maps.ADVANCED_MAPS);
+        if (mapDifficulties[3]) maps.addAll(Maps.EXPERT_MAPS);
+        this.selectedMap = maps.get(random.nextInt(maps.size() - 1));
     }
 
     @Override
@@ -48,7 +57,7 @@ public class TowerSelectState extends State {
         this.uiManager.update();
 
         if (this.draftComplete) {
-            Application.getStateManager().setState(new DraftState(this.mapDifficulties, this.playerLoadouts));
+            Application.getStateManager().setState(new DraftState(this.selectedMap, this.playerLoadouts));
         }
 
         if (this.swapTowerCards) {
@@ -75,6 +84,15 @@ public class TowerSelectState extends State {
                 40,
                 3,
                 Colors.WHITE);
+
+        RenderUtils.DrawTextAShadow(
+                this.selectedMap,
+                (int) (Raylib.GetRenderWidth() / 2f) - (Raylib.MeasureText(this.selectedMap, 30) / 2),
+                100,
+                30,
+                3,
+                Colors.WHITE
+        );
         this.uiManager.render();
     }
 

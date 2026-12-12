@@ -2,13 +2,15 @@ package dev.spruce.draftgui.utils;
 
 import com.raylib.Raylib;
 
+import java.awt.*;
+
 public class Colours {
 
-    public static final Raylib.Color DARKEST = rgb(40, 50, 90);
-    public static final Raylib.Color DARKER = rgb(60, 70, 123);
-    public static final Raylib.Color DARK = rgb(80, 88, 156);
-    public static final Raylib.Color MEDIUM = rgb(99, 108, 203);
-    public static final Raylib.Color LIGHT = rgb(110, 140, 251);
+    public static final Raylib.Color DARKEST = javaColorToRaylibColor(new Color(17, 115, 13));
+    public static final Raylib.Color DARKER = javaColorToRaylibColor(new Color(46, 143, 42));
+    public static final Raylib.Color DARK = javaColorToRaylibColor(new Color(51, 157, 51));
+    public static final Raylib.Color MEDIUM = javaColorToRaylibColor(new Color(98, 182, 99));
+    public static final Raylib.Color LIGHT = javaColorToRaylibColor(new Color(135, 255, 137));
 
     public static Raylib.Color rgb(int r, int g, int b) {
         return new Raylib.Color().r((byte) r).g((byte) g).b((byte) b).a((byte) 255);
@@ -16,6 +18,10 @@ public class Colours {
 
     public static Raylib.Color rgba(int r, int g, int b, int a) {
         return new Raylib.Color().r((byte) r).g((byte) g).b((byte) b).a((byte) a);
+    }
+
+    public static Raylib.Color javaColorToRaylibColor(Color color) {
+        return new Raylib.Color().r((byte) color.getRed()).g((byte) color.getGreen()).b((byte) color.getBlue()).a((byte) color.getAlpha());
     }
 
     /**
