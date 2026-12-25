@@ -53,6 +53,7 @@ public class Maps {
             "Downstream",
             "Firing Range",
             "Polyphemus",
+            "Scrapyard Derby",
             "Covered Garden",
             "Bloonarius Prime",
             "Sulfur Springs",

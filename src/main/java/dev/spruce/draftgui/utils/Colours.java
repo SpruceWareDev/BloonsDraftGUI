@@ -6,11 +6,11 @@ import java.awt.*;
 
 public class Colours {
 
-    public static final Raylib.Color DARKEST = javaColorToRaylibColor(new Color(17, 115, 13));
-    public static final Raylib.Color DARKER = javaColorToRaylibColor(new Color(46, 143, 42));
-    public static final Raylib.Color DARK = javaColorToRaylibColor(new Color(51, 157, 51));
-    public static final Raylib.Color MEDIUM = javaColorToRaylibColor(new Color(98, 182, 99));
-    public static final Raylib.Color LIGHT = javaColorToRaylibColor(new Color(135, 255, 137));
+    public static final Raylib.Color DARKEST = javaColorToRaylibColor(new Color(88, 13, 115));
+    public static final Raylib.Color DARKER = javaColorToRaylibColor(new Color(130, 42, 143));
+    public static final Raylib.Color DARK = javaColorToRaylibColor(new Color(131, 51, 157));
+    public static final Raylib.Color MEDIUM = javaColorToRaylibColor(new Color(158, 98, 182));
+    public static final Raylib.Color LIGHT = javaColorToRaylibColor(new Color(197, 135, 255));
 
     public static Raylib.Color rgb(int r, int g, int b) {
         return new Raylib.Color().r((byte) r).g((byte) g).b((byte) b).a((byte) 255);
